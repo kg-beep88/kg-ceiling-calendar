@@ -1,4 +1,4 @@
-const CACHE_NAME = "kg-ceiling-calendar-v1.7.45-edit-copy-button";
+const CACHE_NAME = "kg-ceiling-calendar-v1.7.46-fixed-red-default";
 const APP_FILES = [
   "./",
   "./index.html",

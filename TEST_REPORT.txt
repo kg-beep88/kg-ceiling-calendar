@@ -1,11 +1,14 @@
-KG Ceiling Calendar v1.7.45 — Test Report
+KG Ceiling Calendar v1.7.46 — Test Report
 
-PASS: JavaScript syntax check (node --check).
-PASS: No duplicate HTML IDs.
-PASS: Edit Job shows Copy Job / 复制工作 only for an existing saved event.
-PASS: Copy Job opens the existing Choose Copy Date dialog.
-PASS: Confirming copy clears the Google event ID before save, so POST creates a new event instead of overwriting the original.
-PASS: Multi-day duration is preserved by the existing safe copy path.
-PASS: Delivery / Material / Delivery Sent / Clear Site / Billing start blank on the copied job under the existing copy rule.
-PASS: Cancel/Escape from the copy-date dialog returns to Edit Job without closing the underlying editor.
-PASS: Asset/service-worker version bumped to v1.7.45.
+PASS: JavaScript syntax (app.js, config.js, sw.js).
+PASS: No duplicate HTML IDs (107 unique IDs).
+PASS: Calendar default fixed to #d50000 with white text before and after simulated Google colour load.
+PASS: A simulated green calendar palette cannot override the fixed app default.
+PASS: Explicit Google event colours continue to use the API palette (Tangerine, Basil, Graphite, Grape, Tomato tested).
+PASS: Default remains red when colour metadata is unavailable.
+PASS: New default-colour event payload omits colorId; explicit colours preserve their IDs.
+PASS: Day View default-left and existing right-colour priority unchanged.
+PASS: Month and Day View use the same eventColour function; colour picker uses the same fixed default.
+PASS: Versioned assets and service worker cache bumped to v1.7.46.
+
+Scope: local static and simulated JavaScript tests. Live Google account login, actual printer output and deployed GitHub Pages were not tested or modified.

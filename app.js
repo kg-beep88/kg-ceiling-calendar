@@ -86,12 +86,14 @@ const GOOGLE_COLOUR_NAMES = {
 };
 
 let googleEventColours = FALLBACK_GOOGLE_EVENT_COLOURS.map((colour) => ({ ...colour }));
-let calendarDefaultColour = {
+// KG app display only: every user sees the same red for events without a colour override.
+// Keep the actual Google event colorId unset, so Calendar default stays a distinct group.
+const calendarDefaultColour = Object.freeze({
   id: "default",
   name: "Calendar default / 日历默认",
-  background: "#0f766e",
+  background: "#d50000",
   foreground: "#ffffff"
-};
+});
 
 const el = {};
 let tokenClient = null;
@@ -469,10 +471,9 @@ function disconnectForExpiredToken({ notify = true } = {}) {
 
 async function loadGoogleColourSettings() {
   try {
-    const [colourData, calendarListData] = await Promise.all([
-      apiFetch("/colors"),
-      apiFetch("/users/me/calendarList?showHidden=true&minAccessRole=reader")
-    ]);
+    // Only load explicit event colours from Google. A user's personal calendar
+    // list colour must not override KG's shared default display colour.
+    const colourData = await apiFetch("/colors");
 
     if (colourData?.event && typeof colourData.event === "object") {
       googleEventColours = Object.entries(colourData.event)
@@ -483,22 +484,6 @@ async function loadGoogleColourSettings() {
           foreground: definition?.foreground || "#1d1d1d"
         }))
         .sort((a, b) => Number(a.id) - Number(b.id));
-    }
-
-    const items = Array.isArray(calendarListData?.items) ? calendarListData.items : [];
-    const configuredId = String(CONFIG.CALENDAR_ID || "primary");
-    const activeCalendar = configuredId === "primary"
-      ? items.find((item) => item.primary)
-      : items.find((item) => item.id === configuredId);
-
-    if (activeCalendar) {
-      const calendarPalette = colourData?.calendar?.[String(activeCalendar.colorId || "")];
-      calendarDefaultColour = {
-        id: "default",
-        name: "Calendar default / 日历默认",
-        background: activeCalendar.backgroundColor || calendarPalette?.background || calendarDefaultColour.background,
-        foreground: activeCalendar.foregroundColor || calendarPalette?.foreground || calendarDefaultColour.foreground
-      };
     }
 
     renderAll();
@@ -3552,7 +3537,7 @@ function formatFormTime(data) {
 function buildPrivateProperties(data) {
   const privateProperties = {
     kgCeilingApp: "1",
-    kgCeilingVersion: "1.7.45",
+    kgCeilingVersion: "1.7.46",
     ...(data.continueJob && data.continueGroupId ? {
       kgContinueJob: "1",
       kgContinueGroup: data.continueGroupId,

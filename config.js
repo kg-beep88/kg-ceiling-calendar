@@ -7,8 +7,8 @@ window.KG_CONFIG = {
   // 在这里粘贴共享“KG Work”日历 ID。所有人共用一个日历时，不要使用 "primary"。
   CALENDAR_ID: "161afc2b39c63d9e0cb766d21e1b544e9c7d3d03fcdce363bf1f194a79ad034e@group.calendar.google.com",
 
-  // Event access plus read-only calendar-list access lets the app use the exact Google Calendar colours.
-  // 事项权限加只读日历列表权限，让应用使用与谷歌日历完全相同的颜色。
+  // Existing Google permissions retained. Explicit event colours come from Google; the KG app default is fixed red.
+  // 保留现有谷歌权限。指定事项颜色来自谷歌；KG 应用默认颜色固定为红色。
   GOOGLE_SCOPE: "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly",
 
   // The app refreshes automatically while it is open.

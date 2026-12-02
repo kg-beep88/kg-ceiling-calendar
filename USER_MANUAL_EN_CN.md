@@ -1,3 +1,10 @@
+# v1.7.46 update — Fixed red calendar default / 默认日历颜色固定为红色
+
+- Calendar default / 日历默认 always appears red in the KG app for every user.
+- All explicit Google event colours remain unchanged. Day View colour grouping stays the same.
+- This is a display-only change. It does not change personal Google Calendar colours or saved event colour IDs.
+- KG 应用中的默认日历颜色统一为红色，不修改谷歌日历中的个人颜色设置或事项颜色。
+
 # v1.7.45 update
 
 - Edit Job / 编辑工作 now has **Copy Job / 复制工作** beside Delete.
